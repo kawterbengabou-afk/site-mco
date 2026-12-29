@@ -167,7 +167,7 @@ export const CardsRotateSlider: React.FC<CardsRotateSliderProps> = ({
       ref={sectionRef}
       id={id}
       className={cn(
-        "relative w-full h-screen min-h-[560px] overflow-hidden flex flex-col justify-between pt-16 sm:pt-20 pb-6 sm:pb-8",
+        "relative w-full h-[100svh] min-h-[100svh] overflow-hidden flex flex-col justify-between pt-16 sm:pt-20 pb-6 sm:pb-8",
         className
       )}
       style={{ background: bgGradient }}

@@ -91,7 +91,7 @@ export const CircularGallery: React.FC<CircularGalleryProps> = ({
       {/* Subtle radial glow behind the 3D stage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] md:w-[820px] md:h-[520px] rounded-full blur-3xl opacity-35"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[520px] sm:h-[520px] md:w-[820px] md:h-[520px] rounded-full blur-xl md:blur-3xl opacity-35"
         style={{
           background:
             "radial-gradient(circle, rgba(200,16,46,0.5) 0%, rgba(74,6,16,0.22) 52%, transparent 74%)",

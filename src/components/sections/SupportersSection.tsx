@@ -33,7 +33,7 @@ export const SupportersSection: React.FC = () => {
     <section
       ref={triggerRef}
       id="supporters"
-      className="relative w-full h-screen min-h-[720px] overflow-hidden flex flex-col justify-between py-10 md:py-12"
+      className="relative w-full h-[100svh] min-h-[100svh] overflow-hidden flex flex-col justify-between py-8 sm:py-10 md:py-12"
       style={{
         background:
           "linear-gradient(180deg, #1F0206 0%, #2B0308 35%, #4A0610 75%, #140103 100%)",
@@ -41,7 +41,7 @@ export const SupportersSection: React.FC = () => {
     >
       {/* Top Heading */}
       <div dir="rtl" className="relative z-20 max-w-5xl mx-auto w-full px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#D4AF37]/40 bg-black/50 backdrop-blur-md mb-3">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#D4AF37]/40 bg-black/55 md:backdrop-blur-md mb-3">
           <Users className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span className="font-oswald uppercase tracking-[0.24em] text-[11px] text-[#D4AF37]">
             05 · VISAGES D&apos;ORAN

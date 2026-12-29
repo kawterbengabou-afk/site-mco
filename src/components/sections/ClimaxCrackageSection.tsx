@@ -64,7 +64,7 @@ export const ClimaxCrackageSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="crackage"
-      className="relative w-full h-screen min-h-[680px] overflow-hidden bg-[#140103]"
+      className="relative w-full h-[100svh] min-h-[100svh] overflow-hidden bg-[#140103]"
     >
       {/* Scrubbed Crackage Video */}
       <div className="absolute inset-0">
@@ -73,10 +73,12 @@ export const ClimaxCrackageSection: React.FC = () => {
             ref={videoRef}
             className="w-full h-full object-cover"
             src="/assets/crackage_31dec.mp4"
-            poster="/assets/crowd_crackage.jpg"
+            poster="/assets/poster_crackage.jpg"
+            autoPlay
+            loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             onLoadedMetadata={() => {
               const v = videoRef.current;
               if (v) {
@@ -88,8 +90,10 @@ export const ClimaxCrackageSection: React.FC = () => {
           />
         ) : (
           <img
-            src="/assets/crowd_crackage.jpg"
+            src="/assets/poster_crackage.jpg"
             alt="كراكاج 31 ديسمبر وهران — مولودية وهران"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         )}

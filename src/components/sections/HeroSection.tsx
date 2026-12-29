@@ -59,7 +59,7 @@ export const HeroSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative w-full h-screen min-h-[680px] overflow-hidden bg-[#140103] flex items-center justify-center"
+      className="relative w-full h-[100svh] min-h-[100svh] overflow-hidden bg-[#140103] flex items-center justify-center"
     >
       {/* Background Stadium Video */}
       <div ref={videoWrapRef} className="absolute inset-0 gpu">
@@ -67,18 +67,20 @@ export const HeroSection: React.FC = () => {
           <video
             className="w-full h-full object-cover"
             src="/assets/hero_stadium.mp4"
-            poster="/assets/crowd_red_castle.jpg"
+            poster="/assets/poster_hero.jpg"
             autoPlay
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             onError={() => setVideoFailed(true)}
           />
         ) : (
           <img
-            src="/assets/crowd_red_castle.jpg"
+            src="/assets/poster_hero.jpg"
             alt="ملعب مولودية وهران"
+            loading="eager"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         )}
@@ -127,7 +129,7 @@ export const HeroSection: React.FC = () => {
       >
         <div className="relative flex items-center justify-center my-5">
           {/* Soft pulsing red radial glow behind logo */}
-          <div className="absolute w-32 h-32 md:w-44 md:h-44 bg-red-600/35 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
+          <div className="absolute w-32 h-32 md:w-44 md:h-44 bg-red-600/35 rounded-full blur-xl md:blur-3xl animate-pulse-slow pointer-events-none" />
 
           {/* Official MCO logo with layered 3D drop shadows */}
           <McoLogo
@@ -137,7 +139,7 @@ export const HeroSection: React.FC = () => {
           />
         </div>
 
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#D4AF37]/35 bg-black/55 backdrop-blur-md mb-5">
+        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#D4AF37]/35 bg-black/55 md:backdrop-blur-md mb-5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
           <span className="font-oswald text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#F5F0E6]/90">
             Mouloudia Club d&apos;Oran · Launch{" "}

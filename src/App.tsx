@@ -62,10 +62,10 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#140103] text-[#EDE4E4] overflow-x-hidden">
-      {/* Subtle fixed film grain overlay for analog cinema texture */}
+      {/* Subtle fixed film grain overlay (desktop only to keep mobile scrolling silky smooth) */}
       <div
         aria-hidden="true"
-        className="film-grain pointer-events-none fixed inset-0 z-40 opacity-[0.035]"
+        className="film-grain pointer-events-none fixed inset-0 z-40 opacity-[0.035] hidden md:block"
       />
 
       <MinimalNav onNavigate={handleNavigate} />

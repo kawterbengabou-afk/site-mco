@@ -95,7 +95,7 @@ export const BelailiSpotlightSection: React.FC = () => {
       {/* Radial crimson aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[960px] h-[560px] opacity-25 blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[280px] sm:w-[680px] sm:h-[420px] md:w-[960px] md:h-[560px] opacity-25 blur-xl md:blur-3xl"
         style={{
           background:
             "radial-gradient(ellipse at center, #C8102E 0%, transparent 70%)",
@@ -181,7 +181,7 @@ export const BelailiSpotlightSection: React.FC = () => {
 
             <div
               dir="rtl"
-              className="rounded-3xl p-6 md:p-7 border border-[#F3EDE4]/15 bg-[#140103]/70 backdrop-blur-md text-right"
+              className="rounded-3xl p-6 md:p-7 border border-[#F3EDE4]/15 bg-[#140103]/85 md:backdrop-blur-md text-right"
             >
               <p className="font-arabic font-bold text-lg text-[#F5F0E6] leading-relaxed">
                 « {BELAILI_SPOTLIGHT.secondary.caption} »

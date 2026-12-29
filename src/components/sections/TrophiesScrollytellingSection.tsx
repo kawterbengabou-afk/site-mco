@@ -99,7 +99,7 @@ export const TrophiesScrollytellingSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="palmares"
-      className="relative w-full h-screen min-h-[600px] overflow-hidden bg-[#140103]"
+      className="relative w-full h-[100svh] min-h-[100svh] overflow-hidden bg-[#140103]"
     >
       {/* Looping Muted Stadium Smoke Video with Subtle Scroll Scale */}
       <div
@@ -110,18 +110,20 @@ export const TrophiesScrollytellingSection: React.FC = () => {
           <video
             className="w-full h-full object-cover"
             src="/assets/fans_atmosphere.mp4"
-            poster="/assets/crowd_red_castle.jpg"
+            poster="/assets/poster_palmares.jpg"
             autoPlay
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             onError={() => setVideoFailed(true)}
           />
         ) : (
           <img
-            src="/assets/crowd_red_castle.jpg"
+            src="/assets/poster_palmares.jpg"
             alt="Ambiance des supporters du MC Oran"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         )}

@@ -53,7 +53,7 @@ export const MinimalNav: React.FC<MinimalNavProps> = ({ onNavigate }) => {
       className={cn(
         "fixed top-0 inset-x-0 z-50 transition-all duration-300 px-4 sm:px-6 md:px-10 py-3",
         scrolled
-          ? "bg-black/20 backdrop-blur-md border-b border-white/10"
+          ? "bg-black/30 backdrop-blur-sm md:backdrop-blur-md border-b border-white/10"
           : "bg-transparent border-b border-transparent"
       )}
     >
