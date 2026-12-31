@@ -72,7 +72,7 @@ export const HeroSection: React.FC = () => {
             loop
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
             onError={() => setVideoFailed(true)}
           />
         ) : (

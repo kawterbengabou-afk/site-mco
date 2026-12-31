@@ -78,11 +78,11 @@ export const ClimaxCrackageSection: React.FC = () => {
             loop
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
             onLoadedMetadata={() => {
               const v = videoRef.current;
               if (v) {
-                v.pause();
+                // v.pause();
                 v.currentTime = 0.01;
               }
             }}

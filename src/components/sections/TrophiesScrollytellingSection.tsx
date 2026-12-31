@@ -115,7 +115,7 @@ export const TrophiesScrollytellingSection: React.FC = () => {
             loop
             muted
             playsInline
-            preload="metadata"
+            preload="auto"
             onError={() => setVideoFailed(true)}
           />
         ) : (
