@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Sparkles } from "lucide-react";
 import { McoLogo } from "@/components/ui/McoLogo";
 import { CRACKAGE_LINES } from "@/data/mcoData";
+import { useForceVideoAutoplay } from "@/lib/useForceVideoAutoplay";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,6 +14,8 @@ export const ClimaxCrackageSection: React.FC = () => {
   const targetTimeRef = React.useRef(0);
   const [progress, setProgress] = React.useState(0);
   const [videoFailed, setVideoFailed] = React.useState(false);
+
+  useForceVideoAutoplay(videoRef);
 
   // Smooth rAF loop to seek video currentTime gently without stutter
   React.useEffect(() => {
@@ -71,7 +74,7 @@ export const ClimaxCrackageSection: React.FC = () => {
         {!videoFailed ? (
           <video
             ref={videoRef}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover pointer-events-none select-none"
             src="/assets/crackage_31dec.mp4"
             poster="/assets/poster_crackage.jpg"
             autoPlay
@@ -79,13 +82,7 @@ export const ClimaxCrackageSection: React.FC = () => {
             muted
             playsInline
             preload="auto"
-            onLoadedMetadata={() => {
-              const v = videoRef.current;
-              if (v) {
-                // v.pause();
-                v.currentTime = 0.01;
-              }
-            }}
+            {...({ "webkit-playsinline": "true", "x5-playsinline": "true" } as React.VideoHTMLAttributes<HTMLVideoElement>)}
             onError={() => setVideoFailed(true)}
           />
         ) : (

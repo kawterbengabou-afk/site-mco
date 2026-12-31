@@ -2,6 +2,7 @@ import * as React from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TROPHIES_SEQUENCE } from "@/data/mcoData";
+import { useForceVideoAutoplay } from "@/lib/useForceVideoAutoplay";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -9,10 +10,13 @@ gsap.registerPlugin(ScrollTrigger);
 export const TrophiesScrollytellingSection: React.FC = () => {
   const sectionRef = React.useRef<HTMLElement>(null);
   const videoWrapRef = React.useRef<HTMLDivElement>(null);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
   const progressBarRef = React.useRef<HTMLDivElement>(null);
   const itemRefs = React.useRef<Array<HTMLDivElement | null>>([]);
   const [videoFailed, setVideoFailed] = React.useState(false);
   const [activeStep, setActiveStep] = React.useState(0);
+
+  useForceVideoAutoplay(videoRef);
 
   React.useLayoutEffect(() => {
     const total = TROPHIES_SEQUENCE.length;
@@ -108,7 +112,8 @@ export const TrophiesScrollytellingSection: React.FC = () => {
       >
         {!videoFailed ? (
           <video
-            className="w-full h-full object-cover"
+            ref={videoRef}
+            className="w-full h-full object-cover pointer-events-none select-none"
             src="/assets/fans_atmosphere.mp4"
             poster="/assets/poster_palmares.jpg"
             autoPlay
@@ -116,6 +121,7 @@ export const TrophiesScrollytellingSection: React.FC = () => {
             muted
             playsInline
             preload="auto"
+            {...({ "webkit-playsinline": "true", "x5-playsinline": "true" } as React.VideoHTMLAttributes<HTMLVideoElement>)}
             onError={() => setVideoFailed(true)}
           />
         ) : (

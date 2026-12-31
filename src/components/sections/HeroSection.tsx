@@ -3,16 +3,20 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown } from "lucide-react";
 import { McoLogo } from "@/components/ui/McoLogo";
+import { useForceVideoAutoplay } from "@/lib/useForceVideoAutoplay";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const HeroSection: React.FC = () => {
   const sectionRef = React.useRef<HTMLElement>(null);
   const videoWrapRef = React.useRef<HTMLDivElement>(null);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
   const yearsRef = React.useRef<HTMLDivElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
   const hintRef = React.useRef<HTMLDivElement>(null);
   const [videoFailed, setVideoFailed] = React.useState(false);
+
+  useForceVideoAutoplay(videoRef);
 
   React.useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -65,7 +69,8 @@ export const HeroSection: React.FC = () => {
       <div ref={videoWrapRef} className="absolute inset-0 gpu">
         {!videoFailed ? (
           <video
-            className="w-full h-full object-cover"
+            ref={videoRef}
+            className="w-full h-full object-cover pointer-events-none select-none"
             src="/assets/hero_stadium.mp4"
             poster="/assets/poster_hero.jpg"
             autoPlay
@@ -73,6 +78,7 @@ export const HeroSection: React.FC = () => {
             muted
             playsInline
             preload="auto"
+            {...({ "webkit-playsinline": "true", "x5-playsinline": "true" } as React.VideoHTMLAttributes<HTMLVideoElement>)}
             onError={() => setVideoFailed(true)}
           />
         ) : (

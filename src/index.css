@@ -94,3 +94,19 @@ html.lenis body {
   backface-visibility: hidden;
   will-change: transform, opacity;
 }
+
+/* Hide native iOS Safari / Chrome play buttons & controls over background videos */
+video::-webkit-media-controls {
+  display: none !important;
+  opacity: 0 !important;
+}
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+video::-webkit-media-controls-play-button {
+  display: none !important;
+}
+video::-webkit-media-controls-panel {
+  display: none !important;
+}
